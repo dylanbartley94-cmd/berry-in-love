@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berry In Love 🍓 – Vera's Bachelorette Weekend</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Satisfy&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --berry:       #8B2252;
+    --berry-light: #C2547A;
+    --rose:        #E8A0B0;
+    --blush:       #F5D9DF;
+    --cream:       #FDF6F0;
+    --sage:        #7A9E7E;
+    --sage-light:  #B8D4B8;
+    --gold:        #C9943A;
+    --text:        #2E1A24;
+    --text-light:  #6B4A58;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--cream); color: var(--text); font-family: 'Jost', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  /* ── TOP NAV ──────────────────────────────────────── */
+  .top-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: var(--berry);
+    display: flex; justify-content: center; gap: 0;
+    box-shadow: 0 2px 20px rgba(139,34,82,0.3);
+  }
+  .top-nav button {
+    padding: 16px 32px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    background: none; border: none; cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .top-nav button:hover { color: #fff; }
+  .top-nav button.active { color: #fff; border-bottom-color: var(--rose); }
+
+  /* ── PAGE SECTIONS ────────────────────────────────── */
+  .page { display: none; padding-top: 54px; }
+  .page.active { display: block; }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    position: relative; background: var(--berry);
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden; text-align: center; padding: 80px 20px 100px;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 20% 80%, rgba(194,84,122,0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(122,158,126,0.25) 0%, transparent 50%);
+  }
+  .hero-sm { min-height: 55vh; padding: 70px 20px 90px; }
+  .mountains { position: absolute; bottom: 0; left: 0; right: 0; height: 180px; opacity: 0.18; }
+  .mountains svg { width: 100%; height: 100%; }
+  .hero-badge { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--rose); margin-bottom: 18px; position: relative; animation: fadeUp 0.8s ease both; }
+  .hero h1 { font-family: 'Satisfy', cursive; font-size: clamp(3.5rem, 10vw, 7rem); color: #fff; line-height: 1.05; position: relative; animation: fadeUp 0.9s 0.15s ease both; text-shadow: 0 4px 30px rgba(0,0,0,0.2); }
+  .hero-sub { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1rem, 3vw, 1.4rem); color: var(--blush); margin-top: 12px; position: relative; animation: fadeUp 1s 0.3s ease both; }
+  .hero-dates { margin-top: 30px; display: flex; gap: 10px; align-items: center; justify-content: center; position: relative; animation: fadeUp 1s 0.45s ease both; }
+  .hero-dates span { font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--rose); }
+  .hero-dates .dot { color: var(--berry-light); font-size: 1rem; }
+  .berries-deco { position: absolute; font-size: 2.5rem; opacity: 0.35; animation: float 6s ease-in-out infinite; pointer-events: none; }
+  .b1 { top: 12%; left: 8%; animation-delay: 0s; }
+  .b2 { top: 25%; right: 10%; animation-delay: 1.5s; font-size: 1.8rem; }
+  .b3 { bottom: 22%; left: 14%; animation-delay: 3s; font-size: 2rem; }
+  .b4 { bottom: 18%; right: 7%; animation-delay: 2s; font-size: 3rem; }
+  .scroll-cue { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); color: var(--rose); opacity: 0.6; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; animation: bounce 2s infinite; }
+
+  /* ── SQUAD STRIP ──────────────────────────────────── */
+  .squad-strip { background: var(--berry); padding: 28px 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+  .squad-strip .name { color: var(--blush); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; }
+  .squad-strip .sep { color: var(--berry-light); }
+
+  /* ── SECTIONS ─────────────────────────────────────── */
+  .section { max-width: 900px; margin: 0 auto; padding: 70px 24px 20px; opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .section.visible { opacity: 1; transform: translateY(0); }
+  .day-label { display: inline-block; background: var(--berry); color: #fff; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; padding: 5px 16px; border-radius: 20px; margin-bottom: 14px; }
+  .section-title { font-family: 'Satisfy', cursive; font-size: clamp(2rem, 6vw, 3.2rem); color: var(--berry); line-height: 1.1; margin-bottom: 6px; }
+  .section-sub { font-family: 'Playfair Display', serif; font-style: italic; color: var(--text-light); font-size: 1rem; margin-bottom: 30px; }
+
+  /* ── CARDS ────────────────────────────────────────── */
+  .cards { display: grid; gap: 16px; }
+  .cards.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .cards-grid { display: grid; gap: 18px; }
+  .cards-grid.two { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .cards-grid.three { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .card { background: #fff; border-radius: 18px; padding: 26px 28px; border: 1.5px solid var(--blush); position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, opacity 0.5s ease; opacity: 0; }
+  .card.visible { opacity: 1; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(139,34,82,0.1); }
+  .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--berry), var(--berry-light)); }
+  .card.sage::before { background: linear-gradient(90deg, var(--sage), var(--sage-light)); }
+  .card.gold::before { background: linear-gradient(90deg, var(--gold), #e6be78); }
+  .card.night { background: #1a1a2e; border-color: #2d2d4e; }
+  .card.night::before { background: linear-gradient(90deg, #2E1A24, var(--berry)); }
+  .card-emoji { font-size: 1.8rem; margin-bottom: 10px; display: block; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--berry); margin-bottom: 8px; }
+  .card.sage .card-title { color: var(--sage); }
+  .card.gold .card-title { color: var(--gold); }
+  .card-body { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; }
+  .card-link { display: inline-block; margin-top: 12px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; color: var(--berry-light); text-decoration: none; border-bottom: 1px solid var(--rose); padding-bottom: 1px; transition: color 0.2s; }
+  .card-link:hover { color: var(--berry); }
+
+  /* ── TIMELINE ─────────────────────────────────────── */
+  .timeline { display: flex; flex-direction: column; }
+  .tl-item { display: grid; grid-template-columns: 80px 1fr; gap: 0 20px; padding: 18px 0; border-bottom: 1px solid var(--blush); opacity: 0; transform: translateX(-15px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-time { font-family: 'Playfair Display', serif; font-size: 0.82rem; font-weight: 700; color: var(--berry-light); padding-top: 3px; text-align: right; }
+  .tl-title { font-weight: 500; font-size: 0.95rem; color: var(--text); margin-bottom: 3px; }
+  .tl-detail { font-size: 0.83rem; color: var(--text-light); line-height: 1.6; }
+
+  /* ── TAGS ─────────────────────────────────────────── */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag { background: var(--blush); color: var(--berry); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 20px; }
+  .tag.sage { background: #deeede; color: var(--sage); }
+  .tag.gold { background: #f5e9d0; color: var(--gold); }
+
+  /* ── OPTION BADGE ─────────────────────────────────── */
+  .option-badge { display: inline-block; background: var(--blush); color: var(--berry); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; padding: 3px 10px; border-radius: 10px; margin-bottom: 6px; }
+  .option-badge.b { background: var(--sage-light); color: var(--sage); }
+
+  /* ── NIGHT BANNER ─────────────────────────────────── */
+  .night-banner { background: var(--berry); margin: 60px -24px 0; padding: 50px 24px 40px; position: relative; overflow: hidden; }
+  .night-banner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(194,84,122,0.4) 0%, transparent 60%); }
+  .night-banner .section-title { color: #fff; }
+  .night-banner .section-sub { color: var(--blush); }
+  .night-banner .card { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
+  .night-banner .card::before { background: rgba(255,255,255,0.3); }
+  .night-banner .card-title { color: #fff; }
+  .night-banner .card-body { color: var(--blush); }
+  .night-banner .card-link { color: var(--rose); border-color: var(--rose); }
+
+  /* ── TODO ─────────────────────────────────────────── */
+  .todo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 20px; }
+  .todo-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; background: #fff; border-radius: 12px; border: 1.5px solid var(--blush); font-size: 0.88rem; color: var(--text-light); }
+  .todo-item .check { width: 18px; height: 18px; min-width: 18px; border-radius: 4px; border: 1.5px solid var(--rose); margin-top: 1px; cursor: pointer; transition: background 0.2s; }
+  .todo-item .check.done { background: var(--berry); border-color: var(--berry); }
+
+  /* ── DIVIDER ──────────────────────────────────────── */
+  .divider { text-align: center; padding: 50px 0 0; font-size: 1.6rem; opacity: 0.3; letter-spacing: 0.5em; }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  .footer { background: var(--berry); text-align: center; padding: 70px 24px 50px; margin-top: 80px; position: relative; overflow: hidden; }
+  .footer::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(194,84,122,0.5) 0%, transparent 60%); }
+  .footer h2 { font-family: 'Satisfy', cursive; font-size: clamp(2.5rem, 7vw, 4.5rem); color: #fff; position: relative; margin-bottom: 14px; }
+  .footer p { color: var(--blush); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; position: relative; max-width: 480px; margin: 0 auto 30px; line-height: 1.7; }
+  .footer-berries { font-size: 2rem; letter-spacing: 0.4em; opacity: 0.6; position: relative; }
+
+  /* ── OPTIONS PAGE NAV TABS ────────────────────────── */
+  .sub-tabs { background: #fff; border-bottom: 2px solid var(--blush); display: flex; justify-content: center; overflow-x: auto; scrollbar-width: none; position: sticky; top: 54px; z-index: 90; }
+  .sub-tabs::-webkit-scrollbar { display: none; }
+  .sub-tab { padding: 14px 26px; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-light); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; background: none; border-top: none; border-left: none; border-right: none; transition: all 0.2s; white-space: nowrap; }
+  .sub-tab:hover { color: var(--berry); }
+  .sub-tab.active { color: var(--berry); border-bottom-color: var(--berry); }
+  .tab-section { display: none; max-width: 960px; margin: 0 auto; padding: 50px 24px 80px; }
+  .tab-section.active { display: block; }
+
+  /* ── OPTIONS SPECIFIC ─────────────────────────────── */
+  .section-header { text-align: center; margin-bottom: 48px; }
+  .featured-card { background: var(--berry); border-radius: 20px; padding: 32px; margin-bottom: 18px; position: relative; overflow: hidden; }
+  .featured-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(194,84,122,0.4) 0%, transparent 60%); }
+  .featured-badge { display: inline-block; background: rgba(255,255,255,0.2); color: #fff; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; position: relative; }
+  .featured-card .card-title { color: #fff; font-size: 1.2rem; }
+  .featured-card .card-body { color: var(--blush); }
+  .featured-card .card-link { color: var(--rose); border-color: var(--rose); }
+  .cat-header { display: flex; align-items: center; gap: 14px; margin: 48px 0 22px; }
+  .cat-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--berry); }
+  .cat-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--rose), transparent); }
+  .cat-emoji { font-size: 1.4rem; }
+  .vibe { display: inline-block; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; padding: 3px 10px; border-radius: 10px; margin-bottom: 8px; }
+  .vibe.romantic { background: #fce4ec; color: #b5294e; }
+  .vibe.fun      { background: #fff3e0; color: #e65100; }
+  .vibe.outdoors { background: #e8f5e9; color: #2e7d32; }
+  .vibe.cheeky   { background: #f3e5f5; color: #6a1b9a; }
+  .dist-badge { display: inline-block; background: var(--blush); color: var(--berry); font-size: 0.7rem; font-weight: 500; padding: 3px 10px; border-radius: 20px; margin-top: 10px; }
+  .dist-badge.sage { background: #deeede; color: var(--sage); }
+  .dist-badge.gold { background: #f5e9d0; color: var(--gold); }
+
+  /* ── ANIMATIONS ───────────────────────────────────── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-14px) rotate(5deg); } }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* ── PRINT ────────────────────────────────────────── */
+  @media print {
+    .top-nav, .sub-tabs, .scroll-cue { display: none; }
+    .page { display: block !important; padding-top: 0; }
+    .section, .card, .tl-item { opacity: 1 !important; transform: none !important; }
+    .tab-section { display: block !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (max-width: 600px) {
+    .cards.two, .cards-grid.two, .cards-grid.three { grid-template-columns: 1fr; }
+    .tl-item { grid-template-columns: 65px 1fr; }
+    .night-banner { margin: 60px -24px 0; }
+    .top-nav button { padding: 14px 16px; font-size: 0.65rem; letter-spacing: 0.15em; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ TOP NAVIGATION ══════════════════════════════════════ -->
+<nav class="top-nav">
+  <button class="active" onclick="showPage('itinerary', this)">🗓 Itinerary</button>
+  <button onclick="showPage('options', this)">✨ Options Guide</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  PAGE 1: ITINERARY                                        -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page active" id="itinerary">
+
+<section class="hero">
+  <span class="berries-deco b1">🍓</span>
+  <span class="berries-deco b2">🌸</span>
+  <span class="berries-deco b3">🍷</span>
+  <span class="berries-deco b4">🫐</span>
+  <div class="hero-badge">Asheville, North Carolina</div>
+  <h1>Berry In Love</h1>
+  <p class="hero-sub">Vera's Bachelorette Weekend</p>
+  <div class="hero-dates">
+    <span>April 30</span><span class="dot">·</span>
+    <span>May 1</span><span class="dot">·</span>
+    <span>May 2, 2026</span>
+  </div>
+  <div class="mountains"><svg viewBox="0 0 1440 180" preserveAspectRatio="none" fill="white"><path d="M0,180 L0,120 L80,60 L160,100 L260,30 L380,90 L480,50 L580,110 L680,40 L780,80 L900,20 L1020,75 L1120,35 L1240,90 L1340,55 L1440,80 L1440,180 Z"/></svg></div>
+  <div class="scroll-cue">↓ scroll ↓</div>
+</section>
+
+<div class="squad-strip">
+  <span class="name">Vera</span><span class="sep">·</span>
+  <span class="name">Cole</span><span class="sep">·</span>
+  <span class="name">Courtney</span><span class="sep">·</span>
+  <span class="name">Dylan</span><span class="sep">·</span>
+  <span class="name">Ashley</span><span class="sep">·</span>
+  <span class="name">Jules</span><span class="sep">·</span>
+  <span class="name">Maelyn</span>
+</div>
+
+<!-- HOME BASE -->
+<div class="section">
+  <span class="day-label">Home Base</span>
+  <h2 class="section-title">The Nest 🏡</h2>
+  <p class="section-sub">208 Pine Hill Drive, Swannanoa NC 28778</p>
+  <div class="cards two">
+    <div class="card">
+      <span class="card-emoji">🛏️</span>
+      <div class="card-title">5 Bedrooms</div>
+      <div class="card-body">Bedroom 1 — 1 King<br>Bedroom 2 — 1 Queen<br>Bedroom 3 — 1 Queen<br>Bedroom 4 — 2 Singles<br>Bedroom 5 — 2 Bunk Beds</div>
+    </div>
+    <div class="card sage">
+      <span class="card-emoji">📍</span>
+      <div class="card-title">Getting Around</div>
+      <div class="card-body">✈️ Airport → Airbnb: <strong>30 mins</strong><br>🏙️ Airbnb → Downtown: <strong>20 mins</strong><br>🍺 Airbnb → South Slope: <strong>25 mins</strong><br>🍷 Airbnb → Burntshirt: <strong>45 mins</strong></div>
+      <div class="tags"><span class="tag sage">Check-in 4 PM</span><span class="tag sage">Arrive after 6 PM</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider">🍓 · 🌿 · 🍓</div>
+
+<!-- DAY 1 -->
+<div class="section">
+  <span class="day-label">Thursday · April 30</span>
+  <h2 class="section-title">Arrivals & First Beers</h2>
+  <p class="section-sub">The fun starts now</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-time">11:30 AM</div><div class="tl-content"><div class="tl-title">✈️ Main Group Lands</div><div class="tl-detail">Vera, Cole, Courtney, Dylan, Ashley touch down</div></div></div>
+    <div class="tl-item"><div class="tl-time">12:30 PM</div><div class="tl-content"><div class="tl-title">🚗 Rental Car Pickup</div><div class="tl-detail">7 mins from airport</div></div></div>
+    <div class="tl-item"><div class="tl-time">1:00 PM</div><div class="tl-content"><div class="tl-title">🍺 First Beers!</div><div class="tl-detail">The weekend officially begins 🎉</div></div></div>
+    <div class="tl-item"><div class="tl-time">2–3 PM</div><div class="tl-content"><div class="tl-title">✈️ Jules Arrives</div><div class="tl-detail">Flight 254 · Meet the group</div></div></div>
+    <div class="tl-item"><div class="tl-time">TBD</div><div class="tl-content"><div class="tl-title">🚙 Maelyn Drives In</div><div class="tl-detail">Meet at Sierra Nevada or Airbnb</div></div></div>
+    <div class="tl-item"><div class="tl-time">5:00 PM</div><div class="tl-content"><div class="tl-title">🛒 Sam's Club Grocery Run</div><div class="tl-detail">22 mins from Airbnb · Stock up for the weekend</div></div></div>
+    <div class="tl-item"><div class="tl-time">After 6 PM</div><div class="tl-content"><div class="tl-title">🏡 Arrive at Airbnb</div><div class="tl-detail">Check-in opens 4 PM · 208 Pine Hill Drive</div></div></div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="day-label">Thursday Afternoon · Choose Your Adventure</span>
+  <h2 class="section-title">Kill Time Beautifully</h2>
+  <p class="section-sub">Two great options while you wait for the crew</p>
+  <div class="cards two">
+    <div class="card">
+      <span class="option-badge">Option A</span>
+      <span class="card-emoji">🍺</span>
+      <div class="card-title">Sierra Nevada — Lunch + Brewery Tour</div>
+      <div class="card-body">Head straight to Sierra Nevada from the airport. Grab lunch at their full-service taproom restaurant first, hang out on the gorgeous grounds, then do the 90-minute guided brewery tour while waiting for Jules and Maelyn to arrive.<br><br>📍 22 mins from airport<br>🍽 Lunch at the taproom ~1–2 PM<br>🍺 Brewery tour 3:00–4:30 PM<br>💵 Tour $30 per person · lunch separate<br>🛒 Sam's Club run on the way to Airbnb after</div>
+      <a class="card-link" href="https://sierranevada.com" target="_blank">sierranevada.com →</a>
+    </div>
+    <div class="card sage">
+      <span class="option-badge b">Option B</span>
+      <span class="card-emoji">🥗</span>
+      <div class="card-title">Chill Lunch & Explore</div>
+      <div class="card-body">Grab a casual lunch near the airport or wander downtown Asheville. Low-key afternoon before the Airbnb settles in.<br><br>📍 Downtown Asheville<br>🛒 Sam's Club run after<br>✨ Arrive Airbnb after 6 PM</div>
+    </div>
+  </div>
+</div>
+
+<div class="night-banner section">
+  <span class="day-label" style="background:rgba(255,255,255,0.2);color:#fff;">Thursday Night</span>
+  <h2 class="section-title">Last Night Before the Wild Nights 🌙</h2>
+  <p class="section-sub">A cozy night in — the best kind of night</p>
+  <div class="cards two">
+    <div class="card"><span class="card-emoji">🍹</span><div class="card-title">Welcome Berry Cocktails</div><div class="card-body">DIY berry cocktail bar — mix, sip, and settle in. Charcuterie spread, candles, fairy lights, all the vibes.</div></div>
+    <div class="card"><span class="card-emoji">🎉</span><div class="card-title">Bachelorette Games</div><div class="card-body">🔮 How Well Do You Know the Bride<br>🎱 Bachelorette Bingo<br>💍 Ring Hunt<br>🎁 Gift Opening</div></div>
+  </div>
+</div>
+
+<div class="divider">🌿 · 🍓 · 🌿</div>
+
+<!-- DAY 2 -->
+<div class="section">
+  <span class="day-label">Friday · May 1</span>
+  <h2 class="section-title">Waterfalls & the Wild Side 💧🖤</h2>
+  <p class="section-sub">Breakfast → DuPont waterfalls → lunch → Blacked Out Bride night</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-time">Morning</div><div class="tl-content"><div class="tl-title">🥯 Breakfast at Airbnb</div><div class="tl-detail">Bagels, eggs, coffee — fuel up before a big day</div></div></div>
+    <div class="tl-item"><div class="tl-time">~9:30 AM</div><div class="tl-content"><div class="tl-title">🚗 Leave for DuPont State Forest</div><div class="tl-detail">1 hr drive south toward Brevard · pack water, snacks, hiking shoes & a change of clothes</div></div></div>
+    <div class="tl-item"><div class="tl-time">~10:30 AM</div><div class="tl-content"><div class="tl-title">💧 Waterfall Hike Begins</div><div class="tl-detail">Triple Falls & High Falls Trail · 3 miles round trip · mostly shaded · swimming hole at Hooker Falls 🩱</div></div></div>
+    <div class="tl-item"><div class="tl-time">~12:30 PM</div><div class="tl-content"><div class="tl-title">🍔 Lunch Break near DuPont</div><div class="tl-detail">Grab lunch in Brevard or Cedar Mountain — cute mountain towns with great food options</div></div></div>
+    <div class="tl-item"><div class="tl-time">~2:30 PM</div><div class="tl-content"><div class="tl-title">🚗 Head Back to Airbnb</div><div class="tl-detail">Rest up, shower, get into all-black fits 🖤</div></div></div>
+    <div class="tl-item"><div class="tl-time">Evening</div><div class="tl-content"><div class="tl-title">🖤 Blacked Out Bride — Emo Nite</div><div class="tl-detail">All black outfits · bride in white · chill dive bar energy · dark cocktails · no rules</div></div></div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="day-label">Friday · The Hike</span>
+  <h2 class="section-title">DuPont State Forest 💧</h2>
+  <p class="section-sub">Triple Falls & High Falls — made famous by the Hunger Games</p>
+  <div class="card gold">
+    <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>📍 1 hr from Airbnb<br>🥾 3 miles round trip<br>⛰️ 200 ft elevation gain<br>🎬 Hunger Games filming location</div>
+      <div>🅿️ Park at Hooker Falls lot first<br>🔁 Drive up to High Falls lot after<br>⚠️ Triple Falls stairway still closed post-Helene<br>🌿 Mostly shaded — great in May</div>
+    </div>
+    <div class="tags" style="margin-top:14px;"><span class="tag gold">Easy–Moderate</span><span class="tag gold">Waterfall Views</span><span class="tag gold">Swimming Hole at Hooker Falls</span></div>
+  </div>
+</div>
+
+<div class="night-banner section" style="background:#1a1a2e;">
+  <span class="day-label" style="background:rgba(255,255,255,0.15);color:#c0a0d0;">Friday Night</span>
+  <h2 class="section-title" style="color:#fff;">Blacked Out Bride 🖤</h2>
+  <p class="section-sub" style="color:#c0b8d0;">Dress code: All black everything · Bride wears white</p>
+  <div class="cards two">
+    <div class="card" style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.15);"><span class="card-emoji">🖤</span><div class="card-title" style="color:#e0c8f0;">The Vibe</div><div class="card-body" style="color:#b0a8c0;">Dark, moody, chic. Squad in all black, Vera in white or white sash + black veil. Hit a chill dive bar or moody cocktail spot — Antidote in South Slope is perfect for this energy.</div></div>
+    <div class="card" style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.15);"><span class="card-emoji">🍸</span><div class="card-title" style="color:#e0c8f0;">Signature Drinks</div><div class="card-body" style="color:#b0a8c0;">🫐 Blackberry Mule<br>🌪️ Dark & Stormy<br>🥃 Black Manhattan<br>🍋 Charcoal Lemonade (NA option)</div></div>
+  </div>
+</div>
+
+<div class="divider">🖤 · 🍓 · 🤠</div>
+
+<!-- DAY 3 -->
+<div class="section">
+  <span class="day-label">Saturday · May 2</span>
+  <h2 class="section-title">The Big Day Out 🌸🍷🍺🌅</h2>
+  <p class="section-sub">Sundresses & linens → winery → brewery hop → rooftop sunset dinner</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-time">Morning</div><div class="tl-content"><div class="tl-title">🥞 Breakfast near Airbnb</div><div class="tl-detail">Slow morning — eat well before a long, beautiful day</div></div></div>
+    <div class="tl-item"><div class="tl-time">~11 AM</div><div class="tl-content"><div class="tl-title">🚌 Party Bus OR Uber — Depart</div><div class="tl-detail">Get dressed up — sundresses, linens, small heels, the whole look 🌸</div></div></div>
+    <div class="tl-item"><div class="tl-time">~12 PM</div><div class="tl-content"><div class="tl-title">🍷 Burntshirt Vineyards — First Stop</div><div class="tl-detail">Wine tasting · outdoor patio · live music Saturdays · golden hour vineyard vibes</div></div></div>
+    <div class="tl-item"><div class="tl-time">~2:30 PM</div><div class="tl-content"><div class="tl-title">🍺 Downtown Asheville — Brewery Hop</div><div class="tl-detail">DSSOLVR → Asheville Brewing → Hi-Wire → Burial → Hillman → Green Man</div></div></div>
+    <div class="tl-item"><div class="tl-time">~5:00 PM</div><div class="tl-content"><div class="tl-title">🏡 Back to Airbnb</div><div class="tl-detail">Get glam for Night 3 — cowgirl glam, heels, the works 🤠</div></div></div>
+    <div class="tl-item"><div class="tl-time">~7:00 PM</div><div class="tl-content"><div class="tl-title">🌅 Rooftop Sunset Dinner</div><div class="tl-detail">Hemingway's Cuba · Soprana · The Observatory — reserve ahead!</div></div></div>
+    <div class="tl-item"><div class="tl-time">After Dinner</div><div class="tl-content"><div class="tl-title">🤠 Bar Hop Downtown</div><div class="tl-detail">Lucky In Love · Last Fling Before the Ring · explore Asheville nightlife</div></div></div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="day-label">Saturday · Transport Decision</span>
+  <h2 class="section-title">Party Bus or Uber? 🚌</h2>
+  <p class="section-sub">Here's the honest breakdown to help you decide</p>
+  <div class="cards two">
+    <div class="card gold">
+      <span class="option-badge" style="background:#f5e9d0;color:var(--gold);">Option A · The Fun Splurge</span>
+      <span class="card-emoji">🚌</span>
+      <div class="card-title">Party Bus</div>
+      <div class="card-body">Best price found: <strong>$1,200 for 4 hours</strong><br>Split 7 ways = <strong>~$171 per person</strong><br><br>✅ Door-to-door, no Uber logistics<br>✅ Everyone drinks freely all day<br>✅ Adds major bachelorette energy<br>⚠️ 4 hours is tight — consider 5–6 hr option<br>⚠️ Check budget works for everyone</div>
+      <div class="tags"><span class="tag gold">~$171/person</span><span class="tag gold">4 hrs</span><span class="tag gold">Most Fun</span></div>
+    </div>
+    <div class="card sage">
+      <span class="option-badge b">Option B · Budget Friendly</span>
+      <span class="card-emoji">🚗</span>
+      <div class="card-title">Uber / Rideshare</div>
+      <div class="card-body">~$25–35 per Uber each way<br>Split 7 ways = <strong>~$10–15 per person per ride</strong><br><br>✅ Much cheaper overall<br>✅ Flexible — leave whenever<br>✅ Can split into 2 cars<br>⚠️ Someone has to coordinate rides<br>💡 Designate one Uber coordinator</div>
+      <div class="tags"><span class="tag sage">~$10–15/person/ride</span><span class="tag sage">Flexible</span></div>
+    </div>
+  </div>
+  <div style="background:#fff;border:1.5px solid var(--blush);border-radius:16px;padding:20px 24px;margin-top:16px;border-left:4px solid var(--gold);">
+    <div style="font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);margin-bottom:6px;">💡 Suggestion</div>
+    <div style="color:var(--text-light);font-size:0.88rem;line-height:1.75;">If budget is a concern, Uber is genuinely just as fun with the right playlist and energy. If everyone's all-in on the splurge, the party bus is 100% worth it. Poll the group chat before committing!</div>
+  </div>
+</div>
+
+<div class="section">
+  <span class="day-label">Saturday · Brewery Guide</span>
+  <h2 class="section-title">The Crawl Route 🍺</h2>
+  <p class="section-sub">Burntshirt → South Slope + Downtown Asheville</p>
+  <div class="cards">
+    <div class="card">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">
+        <div><span class="card-emoji">🍷</span><div class="card-title">Burntshirt Vineyards <span style="font-size:0.7rem;background:var(--blush);color:var(--berry);padding:2px 8px;border-radius:10px;margin-left:4px;">First Stop</span></div><div class="card-body">45 mins from Airbnb · live music Saturdays · food menu · patio · vineyard views</div><div class="tags"><span class="tag">Winery</span><span class="tag">Live Music</span></div></div>
+        <div><span class="card-emoji">🔬</span><div class="card-title">DSSOLVR</div><div class="card-body">Lexington Ave · ~20 taps · IPAs, lagers & dark beers · awesome back courtyard</div><div class="tags"><span class="tag">Downtown</span><span class="tag">Courtyard</span></div></div>
+        <div><span class="card-emoji">🍕</span><div class="card-title">Asheville Brewing Company</div><div class="card-body">South Slope · hand-crafted ales + pizza · lively patio · great mid-crawl food stop</div><div class="tags"><span class="tag">South Slope</span><span class="tag">Pizza</span></div></div>
+        <div><span class="card-emoji">🌈</span><div class="card-title">Hi-Wire Brewing</div><div class="card-body">South Slope · rainbow mural · 20+ taps · lively group atmosphere · tiki bar</div><div class="tags"><span class="tag">South Slope</span><span class="tag">Tiki Bar</span></div></div>
+        <div><span class="card-emoji">⚰️</span><div class="card-title">Burial Beer Co.</div><div class="card-body">South Slope · massive biergarten · rooftop deck · full kitchen with burgers</div><div class="tags"><span class="tag">South Slope</span><span class="tag">Food</span><span class="tag">Rooftop</span></div></div>
+        <div><span class="card-emoji">🏔️</span><div class="card-title">Hillman Beer</div><div class="card-body">South Slope · cozy taproom · rotating craft taps · relaxed mountain atmosphere</div><div class="tags"><span class="tag">South Slope</span><span class="tag">Chill</span></div></div>
+        <div><span class="card-emoji">🌿</span><div class="card-title">Green Man Brewing</div><div class="card-body">Asheville original since 1997 · 3-story taproom · all-natural ingredients</div><div class="tags"><span class="tag">South Slope</span><span class="tag">OG</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RUDINGER GAME -->
+<div class="section">
+  <span class="day-label">Saturday · The Drinking Game</span>
+  <h2 class="section-title">Drink Away My Last Name 🥂</h2>
+  <p class="section-sub">R · U · D · I · N · G · E · R — one drink per letter, in order, throughout the day</p>
+  <div class="card" style="margin-bottom:16px;">
+    <span class="card-emoji">📋</span>
+    <div class="card-title">How It Works</div>
+    <div class="card-body">Start at the winery and work through the letters of Vera's last name — one drink per stop, one toast per letter. Assign a "drink wrangler" to keep everyone on track. End with the final R toast at rooftop dinner. Print and bring along! 🍓</div>
+    <div class="tags"><span class="tag">Winery → Breweries → Night Out</span><span class="tag">8 Rounds Total</span></div>
+  </div>
+  <div class="cards two">
+    <div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--berry);line-height:1;">R</div><div><div class="card-title">Raspberry Spritz</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 1 · Winery · Opening Toast 🥂</div></div></div><div class="card-body">Prosecco + raspberry liqueur + fresh raspberries + splash of soda.</div><div class="tags"><span class="tag">Winery Stop</span><span class="tag">Prosecco</span></div></div>
+    <div class="card sage"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--sage);line-height:1;">U</div><div><div class="card-title" style="color:var(--sage);">Umbrella Punch</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 2 · Winery · Tropical Batch</div></div></div><div class="card-body">Coconut rum + pineapple juice + OJ + grenadine. Pitcher style, little umbrella picks.</div><div class="tags"><span class="tag sage">Winery Stop</span><span class="tag sage">Rum</span></div></div>
+    <div class="card gold"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--gold);line-height:1;">D</div><div><div class="card-title" style="color:var(--gold);">Dirty Shirley</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 3 · First Brewery Stop</div></div></div><div class="card-body">Vodka + grenadine + lemon-lime soda + maraschino cherry. Everyone loves it.</div><div class="tags"><span class="tag gold">Brewery Stop 1</span><span class="tag gold">Vodka</span></div></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--berry);line-height:1;">I</div><div><div class="card-title">Iced Espresso Martini</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 4 · Second Brewery Stop</div></div></div><div class="card-body">Cold brew + vodka + coffee liqueur shaken hard. Mid-afternoon fuel ☕</div><div class="tags"><span class="tag">Brewery Stop 2</span><span class="tag">Coffee</span></div></div>
+    <div class="card sage"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--sage);line-height:1;">N</div><div><div class="card-title" style="color:var(--sage);">Negroni Sbagliato</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 5 · Third Brewery Stop</div></div></div><div class="card-body">Sweet vermouth + Campari + Prosecco. Lighter, bubblier, very chic.</div><div class="tags"><span class="tag sage">Brewery Stop 3</span><span class="tag sage">Prosecco</span></div></div>
+    <div class="card gold"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--gold);line-height:1;">G</div><div><div class="card-title" style="color:var(--gold);">Gin & Elderflower Fizz</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 6 · Fourth Brewery Stop</div></div></div><div class="card-body">Gin + elderflower liqueur + cucumber + lemon + soda water.</div><div class="tags"><span class="tag gold">Brewery Stop 4</span><span class="tag gold">Gin</span></div></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--berry);line-height:1;">E</div><div><div class="card-title">Elderflower Rose Spritz</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 7 · Getting Ready / Pre-Dinner</div></div></div><div class="card-body">Elderflower rose gin + raspberry liqueur + peach nectar + Prosecco. Most Instagrammable drink of the night 🌸</div><div class="tags"><span class="tag">Getting Ready</span><span class="tag">Pink</span></div></div>
+    <div class="card sage"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--sage);line-height:1;">R</div><div><div class="card-title" style="color:var(--sage);">Rosé Sangria</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 8 · Rooftop Dinner · Final Toast 🥂</div></div></div><div class="card-body">Rosé + elderflower liqueur + strawberries + peaches + blueberries + lemon. The send-off to the name she's leaving behind 🍓</div><div class="tags"><span class="tag sage">Rooftop Dinner</span><span class="tag sage">Final Toast</span></div></div>
+  </div>
+</div>
+
+<!-- NIGHT 3 -->
+<div class="night-banner section">
+  <span class="day-label" style="background:rgba(255,255,255,0.2);color:#fff;">Saturday Night</span>
+  <h2 class="section-title">Lucky In Love 🤠</h2>
+  <p class="section-sub">Dress code: Cowgirl Glam · Last Fling Before the Ring</p>
+  <div class="cards">
+    <div class="card">
+      <span class="card-emoji">🌅</span>
+      <div class="card-title" style="color:var(--berry);">Rooftop Dinner Options</div>
+      <div class="card-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:8px;">
+        <div><strong style="color:var(--text);">Hemingway's Cuba</strong><br>4,000 sq ft terrace · mountain views · Cuban cuisine · reserve outdoor seating in notes<br><a class="card-link" href="https://hemingwayscuba.com" target="_blank">hemingwayscuba.com →</a></div>
+        <div><strong style="color:var(--text);">Soprana Rooftop Cucina</strong><br>Michelin listed 2025 · brick oven pizza · Alpine-Appalachian menu · unobstructed views</div>
+        <div><strong style="color:var(--text);">The Observatory</strong><br>Restoration Hotel · panoramic skyline · botanical cocktails · most upscale of the three</div>
+      </div>
+      <div class="tags" style="margin-top:16px;"><span class="tag">⚠️ Reserve in advance!</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider">🌿 · 🍷 · 🌿</div>
+
+<!-- PACKING -->
+<div class="section">
+  <span class="day-label">What to Bring</span>
+  <h2 class="section-title">Pack This 🎒</h2>
+  <p class="section-sub">You'll thank yourself later</p>
+  <div class="cards two">
+    <div class="card"><span class="card-emoji">👟</span><div class="card-title">Essentials</div><div class="card-body">☐ Hiking shoes or trail sneakers<br>☐ Change of clothes<br>☐ Sunscreen<br>☐ Layers — mountain weather<br>☐ Water bottle</div></div>
+    <div class="card"><span class="card-emoji">💄</span><div class="card-title">Night Looks</div><div class="card-body">🌙 Night 1 — Cozy & Cute (PJs, sweats, comfy fits)<br>🖤 Night 2 — All Black Everything (bride in white)<br>🌸 Night 3 — Sundresses & linens for day · Cowgirl Glam for dinner<br><br><em>Bride wears white 👰</em></div></div>
+  </div>
+</div>
+
+<!-- TO DO -->
+<div class="section">
+  <span class="day-label">Before You Go</span>
+  <h2 class="section-title">To Do List ✅</h2>
+  <p class="section-sub">Things to lock in before April 30 — tap to check off!</p>
+  <div class="todo-grid">
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Call Sierra Nevada for group booking</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Make grocery list for Sam's Club</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Call Airbnb — early check-in?</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Order dinner for Thursday night</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Call Burntshirt Vineyards</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Find brunch spot for Saturday</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Reserve rooftop dinner (Night 3)</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Confirm party bus or Uber plan</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Print Rudinger drink game menu</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Finalize night themes with bride</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Pack all-black outfits for Night 2</div>
+    <div class="todo-item"><div class="check" onclick="this.classList.toggle('done')"></div>Cowgirl accessories for Night 3</div>
+  </div>
+</div>
+
+<footer class="footer">
+  <span class="berries-deco b1" style="position:absolute;top:20px;left:10%;">🍓</span>
+  <span class="berries-deco b2" style="position:absolute;top:30px;right:12%;">🌸</span>
+  <h2>To the Bride 💕</h2>
+  <p>Cheers to Vera — to love, laughter, mountain air, and the best girls' weekend ever. Berry excited to celebrate you before the big day.</p>
+  <div class="footer-berries">🍓 🫐 🍷 🌸 🍓</div>
+</footer>
+
+</div><!-- end #itinerary -->
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!--  PAGE 2: OPTIONS GUIDE                                    -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="page" id="options">
+
+<section class="hero hero-sm">
+  <span class="berries-deco b1">🍓</span>
+  <span class="berries-deco b2">🌸</span>
+  <span class="berries-deco b3">🍷</span>
+  <span class="berries-deco b4">🫐</span>
+  <div class="hero-badge">Vera's Bachelorette · Asheville NC</div>
+  <h1>The Options Guide</h1>
+  <p class="hero-sub">Night themes, wineries & rooftop bars — pick your favorites</p>
+  <div class="mountains"><svg viewBox="0 0 1440 140" preserveAspectRatio="none" fill="white"><path d="M0,140 L0,90 L80,45 L160,75 L260,20 L380,65 L480,35 L580,85 L680,25 L780,60 L900,10 L1020,55 L1120,22 L1240,70 L1340,40 L1440,60 L1440,140 Z"/></svg></div>
+</section>
+
+<nav class="sub-tabs">
+  <button class="sub-tab active" onclick="showTab('themes', this)">🎉 Night Themes</button>
+  <button class="sub-tab" onclick="showTab('wineries', this)">🍷 Wineries</button>
+  <button class="sub-tab" onclick="showTab('rooftops', this)">🌅 Rooftop Bars</button>
+</nav>
+
+<!-- THEMES TAB -->
+<div class="tab-section active" id="themes">
+  <div class="section-header">
+    <span class="day-label">Pick Your Vibe</span>
+    <h2 class="section-title" style="text-align:center;">Night Themes 🎉</h2>
+    <p class="section-sub" style="text-align:center;">Something for every kind of bride — mix, match, or pick all three</p>
+  </div>
+  <div class="featured-card">
+    <span class="featured-badge">✨ Currently Planned</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;position:relative;">
+      <div><div class="card-title">🌙 Night 1</div><div class="card-body">Last Night Before the Wild Nights — cozy night in, games, berry cocktails, good vibes</div></div>
+      <div><div class="card-title">🖤 Night 2</div><div class="card-body">Blacked Out Bride — all black everything, bride in white, emo dive bar energy</div></div>
+      <div><div class="card-title">🤠 Night 3</div><div class="card-body">Lucky In Love · Let's Go Cowgirls — cowgirl glam, rooftop dinner, bar hop</div></div>
+    </div>
+  </div>
+
+  <div class="cat-header"><span class="cat-emoji">💍</span><h3>Romantic & Elegant</h3><div class="cat-line"></div></div>
+  <div class="cards-grid three">
+    <div class="card"><span class="vibe romantic">Romantic</span><span class="card-emoji">💍</span><div class="card-title">Last Night with Her Maiden Name</div><div class="card-body">Formal glam energy. Pearls, champagne tower, candlelit dinner. Everyone dresses like they're going to a wedding.</div><div class="tags"><span class="tag">Formal</span><span class="tag">Glam</span><span class="tag">Dinner Out</span></div></div>
+    <div class="card sage"><span class="vibe romantic">Romantic</span><span class="card-emoji">🌹</span><div class="card-title">From Miss to Mrs.</div><div class="card-body">Dusty rose tones, floral crowns, Aperol spritzes. Soft, dreamy, and very Asheville mountains in spring.</div><div class="tags"><span class="tag sage">Floral</span><span class="tag sage">Soft</span><span class="tag sage">Spritz</span></div></div>
+    <div class="card gold"><span class="vibe romantic">Romantic</span><span class="card-emoji">✨</span><div class="card-title">She Found Her Person</div><div class="card-body">Gold & white everything. Candlelit dinner, love letters game, everyone writes a note to the couple.</div><div class="tags"><span class="tag gold">Gold</span><span class="tag gold">White</span><span class="tag gold">Sentimental</span></div></div>
+  </div>
+
+  <div class="cat-header"><span class="cat-emoji">🎲</span><h3>Fun & Playful</h3><div class="cat-line"></div></div>
+  <div class="cards-grid three">
+    <div class="card"><span class="vibe fun">Playful</span><span class="card-emoji">👑</span><div class="card-title">Bride Tribe, Ride or Die</div><div class="card-body">Matching sashes and tiaras, downtown scavenger hunt, group photo ops everywhere.</div><div class="tags"><span class="tag">Matching Sets</span><span class="tag">Scavenger Hunt</span></div></div>
+    <div class="card sage"><span class="vibe fun">Playful</span><span class="card-emoji">🎲</span><div class="card-title">Roll the Dice, She's Tying the Knot</div><div class="card-body">Casino night at the Airbnb. Poker chips, blackjack, card games, cocktails. Black & gold dress code.</div><div class="tags"><span class="tag sage">Night In</span><span class="tag sage">Games</span><span class="tag sage">Black & Gold</span></div></div>
+    <div class="card gold"><span class="vibe fun">Playful</span><span class="card-emoji">🌮</span><div class="card-title">Taco 'Bout a Bride</div><div class="card-body">Taco bar night at the Airbnb, frozen margs, bright fiesta colors. Easy, cheap, and an absolute blast.</div><div class="tags"><span class="tag gold">Night In</span><span class="tag gold">Fiesta</span><span class="tag gold">Margaritas</span></div></div>
+    <div class="card"><span class="vibe fun">Playful</span><span class="card-emoji">🍋</span><div class="card-title">When Life Gives You Lemons, Get Married</div><div class="card-body">Lemon yellow palette, limoncello spritz tasting bar, Italian aperitivo vibes.</div><div class="tags"><span class="tag">Yellow</span><span class="tag">Citrus</span><span class="tag">Aperitivo</span></div></div>
+    <div class="card sage"><span class="vibe fun">Playful</span><span class="card-emoji">🍺</span><div class="card-title">Hoppy Ever After</div><div class="card-body">Beer flight dress code, craft beer trivia, matching crop tops. Perfect for the Asheville brewery weekend.</div><div class="tags"><span class="tag sage">Brewery</span><span class="tag sage">Asheville</span></div></div>
+    <div class="card gold"><span class="vibe fun">Playful</span><span class="card-emoji">🎀</span><div class="card-title">Bow Before the Bride</div><div class="card-body">Full coquette aesthetic — ribbons, bows, ballet pink everything. Pink cocktails, bow photo wall.</div><div class="tags"><span class="tag gold">Coquette</span><span class="tag gold">Ballet Pink</span><span class="tag gold">Trendy</span></div></div>
+  </div>
+
+  <div class="cat-header"><span class="cat-emoji">🌲</span><h3>Outdoorsy & Asheville-Inspired</h3><div class="cat-line"></div></div>
+  <div class="cards-grid three">
+    <div class="card"><span class="vibe outdoors">Outdoorsy</span><span class="card-emoji">🌲</span><div class="card-title">Into the Wild She Goes</div><div class="card-body">Flannel shirts, campfire at the Airbnb, s'mores bar, mountain playlist.</div><div class="tags"><span class="tag">Flannel</span><span class="tag">Campfire</span><span class="tag">Mountain</span></div></div>
+    <div class="card sage"><span class="vibe outdoors">Outdoorsy</span><span class="card-emoji">🤠</span><div class="card-title">Boots, Bubbly & Brides</div><div class="card-body">Country glam meets mountain aire. Line dancing, whiskey flights, cowboy boots with sparkly outfits.</div><div class="tags"><span class="tag sage">Country</span><span class="tag sage">Whiskey</span><span class="tag sage">Dancing</span></div></div>
+    <div class="card gold"><span class="vibe outdoors">Outdoorsy</span><span class="card-emoji">🌸</span><div class="card-title">Bloom Where You're Planted</div><div class="card-body">Garden party meets mountain hike. Floral prints, wildflower crowns, botanical cocktails.</div><div class="tags"><span class="tag gold">Floral</span><span class="tag gold">Garden</span><span class="tag gold">Botanical</span></div></div>
+  </div>
+
+  <div class="cat-header"><span class="cat-emoji">💋</span><h3>Cheeky & Classic Bach</h3><div class="cat-line"></div></div>
+  <div class="cards-grid three">
+    <div class="card"><span class="vibe cheeky">Cheeky</span><span class="card-emoji">🦩</span><div class="card-title">Last Flamingle</div><div class="card-body">Pink flamingos, tropical drinks, pool float props even in the mountains. Absolutely iconic.</div><div class="tags"><span class="tag">Tropical</span><span class="tag">Pink</span><span class="tag">Iconic</span></div></div>
+    <div class="card sage"><span class="vibe cheeky">Cheeky</span><span class="card-emoji">🔒</span><div class="card-title">Lock Her Down</div><div class="card-body">Ring and key motif, gold accents, "she said yes" sashes. Bubbly on arrival, classy cocktail bar out.</div><div class="tags"><span class="tag sage">Gold</span><span class="tag sage">Ring</span><span class="tag sage">Champagne</span></div></div>
+    <div class="card gold"><span class="vibe cheeky">Cheeky</span><span class="card-emoji">👸</span><div class="card-title">Bride in the Wild</div><div class="card-body">Safari hats + animal print + jungle juice punch bowl. Chaotic fun, great for a rowdy group.</div><div class="tags"><span class="tag gold">Animal Print</span><span class="tag gold">Wild</span></div></div>
+  </div>
+
+  <div class="cat-header"><span class="cat-emoji">🥂</span><h3>Drink Away My Last Name</h3><div class="cat-line"></div></div>
+  <div class="featured-card" style="margin-bottom:18px;">
+    <span class="featured-badge">✨ Custom Theme · Rudinger Edition</span>
+    <div style="position:relative;"><div class="card-title" style="font-size:1.4rem;margin-bottom:6px;">R · U · D · I · N · G · E · R</div><div class="card-body">One drink per letter of Vera's last name — in order, throughout the night. Each round toasts to the name she's leaving behind. Print the menu, assign a "drink wrangler," cheers your way through all 8.</div><div class="tags" style="margin-top:14px;"><span class="tag">Custom Cocktail Menu</span><span class="tag">Sentimental + Fun</span><span class="tag">8 Rounds</span></div></div>
+  </div>
+  <div class="cards-grid two">
+    <div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--berry);line-height:1;">R</div><div><div class="card-title">Raspberry Spritz</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 1 · Opening Toast</div></div></div><div class="card-body">Prosecco + raspberry liqueur + fresh raspberries + splash of soda.</div><div class="tags"><span class="tag">Prosecco</span><span class="tag">Berry</span></div></div>
+    <div class="card sage"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--sage);line-height:1;">U</div><div><div class="card-title" style="color:var(--sage);">Umbrella Punch</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 2 · Tropical Batch</div></div></div><div class="card-body">Coconut rum + pineapple juice + OJ + grenadine. Pitcher style with umbrella picks.</div><div class="tags"><span class="tag sage">Rum</span><span class="tag sage">Tropical</span></div></div>
+    <div class="card gold"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--gold);line-height:1;">D</div><div><div class="card-title" style="color:var(--gold);">Dirty Shirley</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 3 · Nostalgic Hit</div></div></div><div class="card-body">Vodka + grenadine + lemon-lime soda + maraschino cherry.</div><div class="tags"><span class="tag gold">Vodka</span><span class="tag gold">Nostalgic</span></div></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--berry);line-height:1;">I</div><div><div class="card-title">Iced Espresso Martini</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 4 · Mid-Night Fuel</div></div></div><div class="card-body">Cold brew + vodka + coffee liqueur, shaken hard. Classic 3-bean garnish.</div><div class="tags"><span class="tag">Vodka</span><span class="tag">Coffee</span></div></div>
+    <div class="card sage"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--sage);line-height:1;">N</div><div><div class="card-title" style="color:var(--sage);">Negroni Sbagliato</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 5 · Sophisticated Sip</div></div></div><div class="card-body">Sweet vermouth + Campari + Prosecco. Lighter, bubblier, orange slice garnish.</div><div class="tags"><span class="tag sage">Prosecco</span><span class="tag sage">Chic</span></div></div>
+    <div class="card gold"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--gold);line-height:1;">G</div><div><div class="card-title" style="color:var(--gold);">Gin & Elderflower Fizz</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 6 · Garden Fresh</div></div></div><div class="card-body">Gin + elderflower + cucumber + lemon + soda. Light, herbal, very fancy.</div><div class="tags"><span class="tag gold">Gin</span><span class="tag gold">Floral</span></div></div>
+    <div class="card"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--berry);line-height:1;">E</div><div><div class="card-title">Elderflower Rose Spritz</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 7 · Pretty in Pink</div></div></div><div class="card-body">Elderflower rose gin + raspberry liqueur + peach nectar + Prosecco. Completely Instagrammable.</div><div class="tags"><span class="tag">Gin</span><span class="tag">Pink</span></div></div>
+    <div class="card sage"><div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;"><div style="font-family:'Satisfy',cursive;font-size:3rem;color:var(--sage);line-height:1;">R</div><div><div class="card-title" style="color:var(--sage);">Rosé Sangria</div><div style="font-size:0.75rem;color:var(--text-light);font-style:italic;">Round 8 · Final Toast 🥂</div></div></div><div class="card-body">Rosé + elderflower + strawberries + peaches + blueberries + lemon. The perfect send-off.</div><div class="tags"><span class="tag sage">Rosé</span><span class="tag sage">Final Toast</span></div></div>
+  </div>
+
+  <div class="cat-header"><span class="cat-emoji">🖤</span><h3>Dark & Dramatic</h3><div class="cat-line"></div></div>
+  <div class="card night" style="background:#1a1a2e;border-color:#2d2d4e;">
+    <div style="position:relative;">
+      <span class="vibe" style="background:rgba(255,255,255,0.1);color:#c0a0d0;letter-spacing:0.2em;">✦ Signature Theme</span>
+      <div style="display:flex;align-items:center;gap:12px;margin:12px 0;"><span style="font-size:2rem;">🖤</span><div class="card-title" style="color:#fff;font-size:1.5rem;">Blacked Out Bride</div></div>
+      <div class="card-body" style="color:#c0b8d0;">All black everything — outfits, decor, cocktails. The bride wears white. Dark, moody, incredibly chic. Perfect for a rooftop or upscale bar night out.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:20px;">
+        <div><div style="font-family:'Playfair Display',serif;font-weight:700;color:#e0c8f0;margin-bottom:8px;font-size:0.9rem;">👗 Dress Code</div><div class="card-body" style="color:#b0a8c0;">All black for the squad<br>Bride wears white or ivory<br>Black veils, black sashes<br>Dramatic eye makeup<br>Heels, boots, or both</div></div>
+        <div><div style="font-family:'Playfair Display',serif;font-weight:700;color:#e0c8f0;margin-bottom:8px;font-size:0.9rem;">🍸 Signature Drinks</div><div class="card-body" style="color:#b0a8c0;">Blackberry Mule (vodka + blackberry + ginger beer)<br>Black Manhattan (bourbon + black walnut bitters)<br>Dark & Stormy (dark rum + ginger beer + lime)<br>Charcoal lemonade for non-drinkers</div></div>
+        <div><div style="font-family:'Playfair Display',serif;font-weight:700;color:#e0c8f0;margin-bottom:8px;font-size:0.9rem;">🎉 Vibe & Activities</div><div class="card-body" style="color:#b0a8c0;">Start at Antidote cocktail bar<br>Rooftop dinner with city lights<br>Photobooth with black feather boas<br>"Darkest secret" cards game<br>Midnight dessert run after</div></div>
+      </div>
+      <div class="tags" style="margin-top:18px;">
+        <span class="tag" style="background:rgba(255,255,255,0.1);color:#e0c8f0;">All Black</span>
+        <span class="tag" style="background:rgba(255,255,255,0.1);color:#e0c8f0;">Night Out</span>
+        <span class="tag" style="background:rgba(255,255,255,0.1);color:#e0c8f0;">Moody & Chic</span>
+        <span class="tag" style="background:rgba(255,255,255,0.1);color:#e0c8f0;">Bride in White</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WINERIES TAB -->
+<div class="tab-section" id="wineries">
+  <div class="section-header"><span class="day-label">Sip & Explore</span><h2 class="section-title" style="text-align:center;">Winery Options 🍷</h2><p class="section-sub" style="text-align:center;">All within reach of 208 Pine Hill Drive, Swannanoa</p></div>
+  <div class="featured-card" style="margin-bottom:18px;">
+    <span class="featured-badge">⭐ Already In Your Itinerary</span>
+    <div style="position:relative;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;">
+      <div><div class="card-title">Burntshirt Vineyards</div><div class="card-body">2695 Sugarloaf Rd, Hendersonville · Live music Saturdays · full food menu · outdoor patio · golden hour views. Saturday Day 2 first stop.</div><a class="card-link" href="https://burntshirtvineyards.com" target="_blank">burntshirtvineyards.com →</a></div>
+      <div style="text-align:right;"><span class="dist-badge" style="background:rgba(255,255,255,0.2);color:#fff;">🚗 45 mins</span></div>
+    </div>
+  </div>
+  <div class="cards-grid two">
+    <div class="card"><span class="card-emoji">🏡</span><div class="card-title">Marked Tree Vineyard</div><div class="card-body">Moody atmospheric tasting room, garage doors opening to vineyard views, fireplaces, Adirondack chairs, roaming dogs.</div><div class="tags"><span class="tag">Intimate</span><span class="tag">Dog-Friendly</span><span class="tag">Fireplace</span></div><span class="dist-badge">🚗 ~50 mins</span><br><a class="card-link" href="https://markedtreevineyard.com" target="_blank">markedtreevineyard.com →</a></div>
+    <div class="card sage"><span class="card-emoji">🌾</span><div class="card-title">Souther Williams Vineyard</div><div class="card-body">35-acre family farm, covered tasting bar, pond seating, dog-friendly lawn. Great bachelorette energy.</div><div class="tags"><span class="tag sage">Farm</span><span class="tag sage">Lawn Seating</span><span class="tag sage">Dog-Friendly</span></div><span class="dist-badge sage">🚗 ~40 mins</span><br><a class="card-link" href="https://southerwilliams.com" target="_blank">southerwilliams.com →</a></div>
+    <div class="card gold"><span class="card-emoji">🏔️</span><div class="card-title">Stone Ashe Vineyard</div><div class="card-body">Chic mountaintop tasting room, panoramic Blue Ridge views, bottles on the lawn.</div><div class="tags"><span class="tag gold">Views</span><span class="tag gold">Chic</span><span class="tag gold">Photo-Worthy</span></div><span class="dist-badge gold">🚗 ~50 mins</span><br><a class="card-link" href="https://stoneashe.com" target="_blank">stoneashe.com →</a></div>
+    <div class="card"><span class="card-emoji">🪨</span><div class="card-title">Saint Paul Mountain Vineyards</div><div class="card-body">Cozy stone fireplace, patio seating, cidery next door for non-wine drinkers.</div><div class="tags"><span class="tag">Cidery</span><span class="tag">Fireplace</span><span class="tag">Cozy</span></div><span class="dist-badge">🚗 ~50 mins</span><br><a class="card-link" href="https://saintpaulmountainvineyards.com" target="_blank">saintpaulmountainvineyards.com →</a></div>
+    <div class="card sage"><span class="card-emoji">🌄</span><div class="card-title">Point Lookout Vineyards</div><div class="card-body">High-altitude vineyard, meadery on site, sweeping valley views, great for groups.</div><div class="tags"><span class="tag sage">Meadery</span><span class="tag sage">High Altitude</span><span class="tag sage">Views</span></div><span class="dist-badge sage">🚗 ~50 mins</span><br><a class="card-link" href="https://pointlookoutvineyards.com" target="_blank">pointlookoutvineyards.com →</a></div>
+    <div class="card night"><span class="card-emoji">🚐</span><div class="card-title">NC Wine Gals – Guided Tour</div><div class="card-body">Guided van tour hitting 3 vineyards. Charcuterie included, transport sorted, bachelorette groups 6–10.<br><br>💵 ~$35/person deposit<br>👥 Groups of 6–10<br>🚐 Pickup arranged</div><div class="tags"><span class="tag">All-Inclusive</span><span class="tag">3 Stops</span><span class="tag">Transport Included</span></div><a class="card-link" href="https://ncwinegals.com/tour/asheville-bachelorette-wine-tour/" target="_blank">ncwinegals.com →</a></div>
+  </div>
+  <div class="cat-header"><span class="cat-emoji">🥂</span><h3>Downtown Wine Bar Option</h3><div class="cat-line"></div></div>
+  <div class="card gold"><span class="card-emoji">📚</span><div class="card-title">Battery Park Book Exchange & Champagne Bar</div><div class="card-body">Wine and champagne inside a gorgeous independent bookshop. Floor-to-ceiling bookshelves, cozy armchairs, rotating champagne list. Perfect Night 2 extension.</div><div class="tags"><span class="tag gold">Downtown</span><span class="tag gold">Wine</span><span class="tag gold">Unique</span><span class="tag gold">Books</span></div><span class="dist-badge gold">🚗 ~20 mins from Airbnb</span></div>
+</div>
+
+<!-- ROOFTOPS TAB -->
+<div class="tab-section" id="rooftops">
+  <div class="section-header"><span class="day-label">Night 3 · Cowgirl Glam</span><h2 class="section-title" style="text-align:center;">Rooftop Bars 🌅</h2><p class="section-sub" style="text-align:center;">All ~20–25 mins from the Airbnb · Reserve in advance!</p></div>
+  <div class="cat-header"><span class="cat-emoji">⭐</span><h3>Already In Your Itinerary</h3><div class="cat-line"></div></div>
+  <div class="cards-grid three">
+    <div class="card gold"><span class="card-emoji">🇨🇺</span><div class="card-title">Hemingway's Cuba</div><div class="card-body">4,000 sq ft open-air terrace, mountain views, rum cocktails and authentic Cuban cuisine.</div><div class="tags"><span class="tag gold">Dinner</span><span class="tag gold">Cuban</span></div><span class="dist-badge gold">🚗 ~25 mins</span><br><a class="card-link" href="https://hemingwayscuba.com" target="_blank">hemingwayscuba.com →</a></div>
+    <div class="card"><span class="card-emoji">🍕</span><div class="card-title">Soprana Rooftop Cucina</div><div class="card-body">2025 Michelin Guide listed. Voted #1 Restaurant with a View. Brick oven pizza, unobstructed Blue Ridge views.</div><div class="tags"><span class="tag">Dinner</span><span class="tag">Michelin</span><span class="tag">Pizza</span></div><span class="dist-badge">🚗 ~25 mins</span><br><a class="card-link" href="https://sopranarooftop.com" target="_blank">sopranarooftop.com →</a></div>
+    <div class="card sage"><span class="card-emoji">🌿</span><div class="card-title">The Observatory</div><div class="card-body">Restoration Hotel — botanical cocktails, floral infusions, panoramic skyline views. Designed for golden hour.</div><div class="tags"><span class="tag sage">Cocktails</span><span class="tag sage">Botanical</span><span class="tag sage">Skyline</span></div><span class="dist-badge sage">🚗 ~25 mins</span><br><a class="card-link" href="https://theobservatoryasheville.com" target="_blank">theobservatoryasheville.com →</a></div>
+  </div>
+  <div class="cat-header"><span class="cat-emoji">✨</span><h3>More Rooftop Options</h3><div class="cat-line"></div></div>
+  <div class="cards-grid two">
+    <div class="card"><span class="card-emoji">🔥</span><div class="card-title">Capella on 9</div><div class="card-body">9th floor AC Hotel — widely considered the sexiest rooftop in Asheville. Gas fireplaces, lounge chairs, charcuterie and tapas.</div><div class="tags"><span class="tag">Cocktails</span><span class="tag">Tapas</span><span class="tag">Fireplace</span></div><span class="dist-badge">🚗 ~25 mins</span><br><a class="card-link" href="https://www.marriott.com/en-us/hotels/avlac-ac-hotel-asheville-downtown/dining/" target="_blank">marriott.com/avlac →</a></div>
+    <div class="card sage"><span class="card-emoji">🥃</span><div class="card-title">Wildwood Still</div><div class="card-body">7th floor Moxy Hotel. 150+ whiskey and bourbon bottles, fire pits, expansive mountain and city views.</div><div class="tags"><span class="tag sage">Whiskey</span><span class="tag sage">Fire Pit</span><span class="tag sage">Views</span></div><span class="dist-badge sage">🚗 ~25 mins</span><br><a class="card-link" href="https://www.wildwoodstill.com" target="_blank">wildwoodstill.com →</a></div>
+    <div class="card gold"><span class="card-emoji">🎶</span><div class="card-title">Pillar Rooftop Bar</div><div class="card-body">5-time Best of Asheville winner. Fire pit, live music weekends, southern fusion small plates.</div><div class="tags"><span class="tag gold">Live Music</span><span class="tag gold">Fire Pit</span><span class="tag gold">Small Plates</span></div><span class="dist-badge gold">🚗 ~25 mins</span><br><a class="card-link" href="https://pillaravl.com" target="_blank">pillaravl.com →</a></div>
+    <div class="card"><span class="card-emoji">⚗️</span><div class="card-title">Antidote</div><div class="card-body">1900s apothecary aesthetic in South Slope. Meticulous craft cocktails, rooftop seating, moody and intimate. Perfect for the Blacked Out Bride night.</div><div class="tags"><span class="tag">Craft Cocktails</span><span class="tag">South Slope</span><span class="tag">Moody</span></div><span class="dist-badge">🚗 ~25 mins</span><br><a class="card-link" href="https://antidoteavl.com" target="_blank">antidoteavl.com →</a></div>
+    <div class="card sage"><span class="card-emoji">🌃</span><div class="card-title">The Social Lounge</div><div class="card-body">Asheville's original rooftop cocktail lounge. String lights, classic cocktails, longtime local favorite.</div><div class="tags"><span class="tag sage">Classic</span><span class="tag sage">String Lights</span><span class="tag sage">Local Fave</span></div><span class="dist-badge sage">🚗 ~25 mins</span></div>
+    <div class="card gold"><span class="card-emoji">🍸</span><div class="card-title">Elaine's Dueling Piano Bar</div><div class="card-body">Dueling pianos, crowd requests, everyone sings. Perfect final stop on a bar hop. Book ahead for groups.</div><div class="tags"><span class="tag gold">Live Music</span><span class="tag gold">Bar Hop Stop</span><span class="tag gold">Fun</span></div><span class="dist-badge gold">🚗 ~25 mins</span></div>
+  </div>
+  <div style="background:#fff;border:1.5px solid var(--blush);border-radius:16px;padding:24px 28px;margin-top:28px;border-left:4px solid var(--berry);">
+    <div style="font-family:'Playfair Display',serif;font-weight:700;color:var(--berry);margin-bottom:8px;">💡 Pro Tip — Night 3 Route</div>
+    <div style="color:var(--text-light);font-size:0.88rem;line-height:1.75;">Start with a <strong>sunset rooftop dinner</strong> (Soprana, Hemingway's, or The Observatory — reserve ahead!) → walk to <strong>Capella on 9 or Wildwood Still</strong> for cocktails → end the night at <strong>Pillar or Antidote</strong> for a nightcap. All within walking distance or a quick Uber of each other downtown.</div>
+  </div>
+</div>
+
+<footer style="background:var(--berry);text-align:center;padding:50px 24px 40px;margin-top:60px;position:relative;overflow:hidden;">
+  <p style="font-family:'Satisfy',cursive;font-size:2rem;color:#fff;position:relative;margin-bottom:8px;">Berry In Love 🍓</p>
+  <small style="color:var(--blush);font-family:'Playfair Display',serif;font-style:italic;font-size:0.95rem;position:relative;">Vera's Bachelorette · Asheville NC · April 30 – May 2, 2026</small>
+</footer>
+
+</div><!-- end #options -->
+
+<script>
+  function showPage(id, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.top-nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    triggerAnimations();
+  }
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    triggerCardAnimations();
+  }
+
+  function triggerAnimations() {
+    document.querySelectorAll('.section').forEach(el => {
+      el.classList.remove('visible');
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+    document.querySelectorAll('.tl-item').forEach((el, i) => {
+      el.classList.remove('visible');
+      setTimeout(() => el.classList.add('visible'), 150 + i * 80);
+    });
+    triggerCardAnimations();
+  }
+
+  function triggerCardAnimations() {
+    document.querySelectorAll('.card').forEach((el, i) => {
+      el.classList.remove('visible');
+      setTimeout(() => el.classList.add('visible'), 100 + i * 50);
+    });
+  }
+
+  // Intersection observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.section').forEach(el => observer.observe(el));
+
+  const tlObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => { if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 80); });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.tl-item').forEach(el => tlObserver.observe(el));
+
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => { if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 60); });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.card').forEach(el => cardObserver.observe(el));
+</script>
+</body>
+</html>
